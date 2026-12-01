@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - BudgetBee</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        violet: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                            950: '#451a03',
+                        },
+                        indigo: {
+                            50: '#fffdf5',
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            800: '#854d0e',
+                            900: '#713f12',
+                            950: '#422006',
+                        },
+                        dark: {
+                            50: '#f8fafc',
+                            900: '#0f0d0c',
+                            950: '#080706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+<body class="bg-[#0b0f19] text-slate-100 min-h-screen flex">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar-container" class="w-64 bg-[#070a10] border-r border-white/5 flex-shrink-0 hidden md:block">
+        <!-- Rendered by common.js -->
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-grow flex flex-col min-h-screen overflow-x-hidden">
+        <!-- Top Nav / Header -->
+        <header class="glass-nav py-4 px-6 md:px-8 flex items-center justify-between sticky top-0 z-30">
+            <div class="flex items-center gap-4">
+                <!-- Mobile sidebar toggle -->
+                <button id="mobile-sidebar-toggle" class="p-2 text-gray-400 hover:text-white md:hidden hover:bg-slate-800/60 rounded-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold text-white">Dashboard Overview</h1>
+                    <p id="today-date" class="text-xs text-slate-500">26 June 2026</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <!-- Quick Add button -->
+                <button onclick="openTransactionModal()" class="px-4 py-2 bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all shadow-md shadow-violet-600/10 hover-scale">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                    <span>Quick Add</span>
+                </button>
+                
+                <!-- Notification Bell Container -->
+                <div id="notifications-bell-container" class="relative">
+                    <!-- Rendered by common.js -->
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Body -->
+        <main class="flex-grow p-6 md:p-8 flex flex-col gap-6 md:gap-8 max-w-7xl w-full mx-auto animate-fade-in">
+            <!-- Greeting -->
+            <div>
+                <h2 id="greeting-text" class="text-2xl md:text-3xl font-extrabold text-white">Hello, User!</h2>
+                <p class="text-xs text-slate-400 mt-1">Here is a quick summary of your financial health.</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Total Balance -->
+                <div class="p-5 rounded-2xl border border-white/5 bg-slate-900/40 glass flex justify-between items-center relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-violet-500/5 rounded-full blur-xl"></div>
+                    <div>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Net Balance</span>
+                        <h3 id="stat-balance" class="text-2xl md:text-3xl font-extrabold text-white mt-1">$0.00</h3>
+                        <p class="text-[10px] text-slate-400 mt-1">Current assets</p>
+                    </div>
+                    <div class="w-11 h-11 bg-violet-500/10 rounded-xl flex items-center justify-center text-violet-400 border border-violet-500/20">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                </div>
+
+                <!-- Total Income -->
+                <div class="p-5 rounded-2xl border border-white/5 bg-slate-900/40 glass flex justify-between items-center relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl"></div>
+                    <div>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Income</span>
+                        <h3 id="stat-income" class="text-2xl md:text-3xl font-extrabold text-emerald-400 mt-1">+$0.00</h3>
+                        <p class="text-[10px] text-slate-400 mt-1">All time earnings</p>
+                    </div>
+                    <div class="w-11 h-11 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-400 border border-emerald-500/20">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    </div>
+                </div>
+
+                <!-- Total Expenses -->
+                <div class="p-5 rounded-2xl border border-white/5 bg-slate-900/40 glass flex justify-between items-center relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-rose-500/5 rounded-full blur-xl"></div>
+                    <div>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Expenses</span>
+                        <h3 id="stat-expense" class="text-2xl md:text-3xl font-extrabold text-rose-400 mt-1">-$0.00</h3>
+                        <p class="text-[10px] text-slate-400 mt-1">All time spending</p>
+                    </div>
+                    <div class="w-11 h-11 bg-rose-500/10 rounded-xl flex items-center justify-center text-rose-400 border border-rose-500/20">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path></svg>
+                    </div>
+                </div>
+
+                <!-- Budget Usage -->
+                <div class="p-5 rounded-2xl border border-white/5 bg-slate-900/40 glass flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-amber-500/5 rounded-full blur-xl"></div>
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Budget Spent</span>
+                            <h3 id="stat-budget-txt" class="text-sm font-extrabold text-white mt-1">0% ($0/$0)</h3>
+                        </div>
+                        <div class="w-8 h-8 bg-amber-500/10 rounded-lg flex items-center justify-center text-amber-400 border border-amber-500/20">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.003 9.003 0 1020.945 13H11V3.055z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="stat-budget-bar" class="h-full bg-amber-500" style="width: 0%;"></div>
+                    </div>
+                    <span class="text-[9px] text-slate-500 mt-1">Current month limit progress</span>
+                </div>
+            </section>
+
+            <!-- Charts Grid -->
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Trend Chart (Income vs Expense) -->
+                <div class="p-6 rounded-2xl border border-white/5 bg-slate-900/40 glass lg:col-span-2">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-sm font-bold text-white">Monthly Cashflow Trend</h3>
+                        <span class="text-[10px] text-slate-500">Past 6 Months</span>
+                    </div>
+                    <div id="trend-chart" class="w-full min-h-[300px]">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Category Expenses Pie Chart -->
+                <div class="p-6 rounded-2xl border border-white/5 bg-slate-900/40 glass">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-sm font-bold text-white">Category Breakdown</h3>
+                        <span class="text-[10px] text-slate-500">This Month</span>
+                    </div>
+                    <div id="category-chart" class="w-full min-h-[300px] flex items-center justify-center">
+                        <div class="text-center text-xs text-gray-500 py-10" id="cat-empty-msg">No data for chart</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Transactions & Savings Goals -->
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Transactions List -->
+                <div class="p-6 rounded-2xl border border-white/5 bg-slate-900/40 glass lg:col-span-2 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-sm font-bold text-white">Recent Transactions</h3>
+                        <a href="expenses.html" class="text-xs text-violet-400 hover:text-violet-300 font-semibold transition-colors flex items-center gap-1">
+                            <span>See All</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </a>
+                    </div>
+                    
+                    <div class="overflow-x-auto flex-grow">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-white/5 text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                                    <th class="pb-3 pl-2">Flow Detail</th>
+                                    <th class="pb-3">Category</th>
+                                    <th class="pb-3">Date</th>
+                                    <th class="pb-3 text-right pr-2">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-transactions-table">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Savings Progress Summary -->
+                <div class="p-6 rounded-2xl border border-white/5 bg-slate-900/40 glass flex flex-col gap-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-white">Savings Goals</h3>
+                        <a href="savings.html" class="text-xs text-violet-400 hover:text-violet-300 font-semibold transition-colors flex items-center gap-1">
+                            <span>Manage</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </a>
+                    </div>
+                    
+                    <!-- Progress Card -->
+                    <div class="p-4 bg-white/[0.02] border border-white/5 rounded-xl flex flex-col gap-3">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-400">Total Savings Target</span>
+                            <span id="savings-pct-text" class="text-emerald-400 font-bold">0%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="savings-progress-bar" class="h-full bg-emerald-500 rounded-full" style="width: 0%;"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-slate-500">
+                            <span id="savings-current-txt">Saved: $0.00</span>
+                            <span id="savings-target-txt">Target: $0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div id="savings-goals-simple-list" class="flex flex-col gap-2.5 overflow-y-auto max-h-48">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Transaction Modal (Dual Tab: Expense / Income) -->
+    <div id="transaction-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm hidden animate-fade-in">
+        <div class="w-full max-w-md bg-[#0f172a] border border-white/5 rounded-3xl shadow-2xl overflow-hidden glass">
+            <!-- Modal Header / Tabs -->
+            <div class="flex border-b border-white/5 bg-slate-950/20">
+                <button onclick="switchTab('expense')" id="tab-expense-btn" class="flex-1 py-4 text-center text-sm font-bold text-violet-400 border-b-2 border-violet-500 transition-colors">
+                    Add Expense
+                </button>
+                <button onclick="switchTab('income')" id="tab-income-btn" class="flex-1 py-4 text-center text-sm font-bold text-gray-500 hover:text-slate-300 transition-colors">
+                    Add Income
+                </button>
+            </div>
+            
+            <!-- Modal Body -->
+            <form id="transaction-form" class="p-6 flex flex-col gap-4">
+                <!-- Tab value tracker -->
+                <input type="hidden" id="trans-type" value="expense">
+                
+                <div class="flex flex-col gap-1.5">
+                    <label for="trans-amount" class="text-xs font-semibold text-slate-400">Amount ($)</label>
+                    <input type="number" id="trans-amount" step="0.01" min="0.01" required placeholder="0.00" class="p-3 rounded-xl text-sm custom-input">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                    <label for="trans-category" class="text-xs font-semibold text-slate-400">Category</label>
+                    <select id="trans-category" required class="p-3 rounded-xl text-sm custom-input">
+                        <!-- Categories populated via JS -->
+                    </select>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                    <label for="trans-date" class="text-xs font-semibold text-slate-400">Date</label>
+                    <input type="date" id="trans-date" required class="p-3 rounded-xl text-sm custom-input">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                    <label for="trans-description" class="text-xs font-semibold text-slate-400">Description</label>
+                    <input type="text" id="trans-description" placeholder="e.g. Weekly Groceries" class="p-3 rounded-xl text-sm custom-input">
+                </div>
+
+                <!-- Modal Actions -->
+                <div class="flex items-center gap-3 mt-4">
+                    <button type="button" onclick="closeTransactionModal()" class="flex-1 py-3 text-xs font-semibold text-slate-400 hover:text-white bg-slate-900 hover:bg-slate-800 border border-white/5 rounded-xl transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 py-3 bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold rounded-xl transition-all shadow-md shadow-violet-600/10 glow-btn">
+                        Save Transaction
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Sidebar Overlay Drawer -->
+    <div id="mobile-sidebar" class="fixed inset-0 z-40 bg-slate-950/80 backdrop-blur-xs hidden transition-opacity duration-300 opacity-0">
+        <div class="w-64 h-full bg-[#070a10] border-r border-white/5 transform -translate-x-full transition-transform duration-300 ease-in-out" id="mobile-sidebar-content">
+            <!-- Sidebar container renders here for mobile -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/common.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

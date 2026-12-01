@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #0f0d0c;
+    color: #f3f4f6;
+}
+
+/* Custom Overrides for hardcoded dark background classes in Tailwind markup */
+body, .bg-\[\#0b0f19\] {
+    background-color: #0f0d0c !important;
+}
+.bg-\[\#070a10\] {
+    background-color: #080706 !important;
+}
+.bg-\[\#0f172a\] {
+    background-color: #171412 !important;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #080706;
+}
+::-webkit-scrollbar-thumb {
+    background: #2b2520;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #3b332c;
+}
+
+/* Glassmorphism Styles */
+.glass {
+    background: rgba(23, 20, 18, 0.65) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.04) !important;
+}
+
+.glass-nav {
+    background: rgba(15, 13, 12, 0.8) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Micro-animations and hover transitions */
+.hover-scale {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-scale:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.18), 0 8px 10px -6px rgba(245, 158, 11, 0.18) !important;
+}
+
+.glow-btn {
+    transition: all 0.3s ease;
+}
+.glow-btn:hover {
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.4) !important;
+}
+
+/* Page transitions */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Loading Spinner overlay */
+.spinner-overlay {
+    background: rgba(15, 13, 12, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+/* Input Styles override */
+.custom-input {
+    background: rgba(43, 37, 32, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: white !important;
+    transition: all 0.2s ease;
+}
+.custom-input:focus {
+    border-color: #f59e0b !important;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2) !important;
+    background: rgba(43, 37, 32, 0.7) !important;
+}
+
+/* Custom Table Row Transitions */
+tr.table-row {
+    transition: background-color 0.15s ease;
+}
+tr.table-row:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+}
