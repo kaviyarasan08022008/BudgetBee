@@ -3,12 +3,13 @@ import os
 import uvicorn
 from dotenv import load_dotenv
 
-from app.main import app
-
-# Load env variables from the backend folder
+# Load env variables before importing the FastAPI app
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), ".env"))
 
+from app.main import app  # noqa: E402
+
 if __name__ == "__main__":
+    host = os.getenv("HOST", "0.0.0.0")
     port = int(os.getenv("PORT", 8000))
-    # Run the FastAPI app on port from env (default 8000)
-    uvicorn.run("main:app", host="127.0.0.1", port=port, reload=True)
+    reload_enabled = os.getenv("UVICORN_RELOAD", "false").lower() == "true"
+    uvicorn.run("main:app", host=host, port=port, reload=reload_enabled)

@@ -1,5 +1,14 @@
-const API_URL = "http://127.0.0.1:8000/api";
-const AVATAR_BASE = "http://127.0.0.1:8000/";
+// Update PRODUCTION_BACKEND_URL with your deployed FastAPI URL (e.g., "https://budgetbee-api.onrender.com")
+const PRODUCTION_BACKEND_URL = "";
+const isLocalHost = ["127.0.0.1", "localhost", ""].includes(window.location.hostname);
+const BACKEND_BASE = (
+    window.BUDGETBEE_API_BASE ||
+    localStorage.getItem("budgetbee_api_base") ||
+    (isLocalHost ? "http://127.0.0.1:8000" : (PRODUCTION_BACKEND_URL || window.location.origin))
+).replace(/\/+$/, "");
+
+const API_URL = `${BACKEND_BASE}/api`;
+const AVATAR_BASE = `${BACKEND_BASE}/`;
 
 // Utility: Authenticated AJAX Fetch Request
 async function apiRequest(endpoint, options = {}) {
@@ -25,9 +34,9 @@ async function apiRequest(endpoint, options = {}) {
             localStorage.removeItem("token");
             localStorage.removeItem("user");
             
-            // Do not redirect if we are already on auth pages
+            // Do not redirect if we are already on auth or landing pages
             const currentPath = window.location.pathname;
-            if (!currentPath.includes("login.html") && !currentPath.includes("register.html") && !currentPath.includes("index.html") && currentPath !== "/") {
+            if (!currentPath.includes("login.html") && !currentPath.includes("register.html") && !currentPath.includes("index.html") && !currentPath.endsWith("/")) {
                 window.location.href = "login.html";
             }
             throw new Error("Session expired. Please log in again.");

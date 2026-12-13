@@ -2,12 +2,15 @@ import os
 import datetime
 import bcrypt
 from typing import Optional
+from dotenv import load_dotenv
 from jose import JWTError, jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 from .database import get_db
 from .models.user import User
+
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env"))
 
 # JWT configuration loaded from environment or sensible defaults
 SECRET_KEY = os.getenv("SECRET_KEY", "913d80a373b9e4a30e8c71b698cf1121d5854f927d3b5b6a789c62ea65cd2d12")

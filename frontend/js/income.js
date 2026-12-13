@@ -254,11 +254,7 @@ async function openIncomeModal(id = null) {
     modal.classList.remove("hidden");
 }
 
-function closeIncomeModal() {
-    document.getElementById("income-modal").add("hidden"); // Wait, typo! Add class hidden. Let's fix this in head.
-}
-
-// Actually closeIncomeModal helper
+// Close modal helper
 window.closeIncomeModal = function() {
     document.getElementById("income-modal").classList.add("hidden");
 };

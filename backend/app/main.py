@@ -37,11 +37,19 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# CORS configuration to allow local frontend access
+# CORS configuration to allow local and deployed frontend access
+raw_origins = os.getenv("CORS_ORIGINS", "*").strip()
+if raw_origins == "*":
+    allowed_origins = ["*"]
+    allow_credentials = False
+else:
+    allowed_origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
+    allow_credentials = True
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=allowed_origins,
+    allow_credentials=allow_credentials,
     allow_methods=["*"],
     allow_headers=["*"],
 )

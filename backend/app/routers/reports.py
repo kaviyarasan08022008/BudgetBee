@@ -2,7 +2,7 @@ import datetime
 import calendar
 from collections import defaultdict
 from typing import Optional
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models.user import User

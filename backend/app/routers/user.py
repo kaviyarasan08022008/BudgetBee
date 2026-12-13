@@ -9,8 +9,8 @@ from ..auth import get_current_user, verify_password, get_password_hash
 
 router = APIRouter(prefix="/api/users", tags=["Users"])
 
-# We'll save files to the frontend assets folder so that the frontend server can serve it directly
-AVATAR_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "assets", "avatars"))
+# Save uploaded avatars in root frontend/assets/avatars so FastAPI StaticFiles serves them
+AVATAR_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "frontend", "assets", "avatars"))
 
 @router.get("/profile", response_model=UserOut)
 def get_profile(current_user: User = Depends(get_current_user)):
