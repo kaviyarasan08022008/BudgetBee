@@ -15,9 +15,9 @@ MAX_AVATAR_SIZE_BYTES = 2 * 1024 * 1024  # 2MB
 
 def is_cloudinary_configured() -> bool:
     return all([
-        os.getenv("CLOUDINARY_CLOUD_NAME"),
-        os.getenv("CLOUDINARY_API_KEY"),
-        os.getenv("CLOUDINARY_API_SECRET"),
+        (os.getenv("CLOUDINARY_CLOUD_NAME") or "").strip(),
+        (os.getenv("CLOUDINARY_API_KEY") or "").strip(),
+        (os.getenv("CLOUDINARY_API_SECRET") or "").strip(),
     ])
 
 # Fallback local avatars directory (or /tmp on Vercel) when Cloudinary is not configured
@@ -82,9 +82,9 @@ async def upload_avatar(file: UploadFile = File(...), current_user: User = Depen
     if is_cloudinary_configured():
         try:
             cloudinary.config(
-                cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME"),
-                api_key=os.getenv("CLOUDINARY_API_KEY"),
-                api_secret=os.getenv("CLOUDINARY_API_SECRET"),
+                cloud_name=(os.getenv("CLOUDINARY_CLOUD_NAME") or "").strip(),
+                api_key=(os.getenv("CLOUDINARY_API_KEY") or "").strip(),
+                api_secret=(os.getenv("CLOUDINARY_API_SECRET") or "").strip(),
                 secure=True,
             )
             upload_result = cloudinary.uploader.upload(

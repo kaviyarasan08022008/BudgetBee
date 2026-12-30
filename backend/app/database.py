@@ -7,7 +7,7 @@ from sqlalchemy.orm import sessionmaker
 # Load environment variables
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env"))
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./finance_manager.db")
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./finance_manager.db").strip()
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg2://", 1)
 elif DATABASE_URL.startswith("postgresql://"):

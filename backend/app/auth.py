@@ -13,9 +13,9 @@ from .models.user import User
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env"))
 
 # JWT configuration loaded from environment or sensible defaults
-SECRET_KEY = os.getenv("SECRET_KEY", "913d80a373b9e4a30e8c71b698cf1121d5854f927d3b5b6a789c62ea65cd2d12")
-ALGORITHM = os.getenv("ALGORITHM", "HS256")
-ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "1440"))
+SECRET_KEY = os.getenv("SECRET_KEY", "913d80a373b9e4a30e8c71b698cf1121d5854f927d3b5b6a789c62ea65cd2d12").strip()
+ALGORITHM = os.getenv("ALGORITHM", "HS256").strip()
+ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "1440").strip())
 
 # oauth2 scheme points to the login route for Swagger docs integration
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login-swagger", auto_error=False)

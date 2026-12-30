@@ -1,5 +1,5 @@
 // Update PRODUCTION_BACKEND_URL with your deployed FastAPI URL (e.g., "https://budgetbee-api.onrender.com")
-const PRODUCTION_BACKEND_URL = "";
+const PRODUCTION_BACKEND_URL = "https://budget-bee-rust.vercel.app";
 const isLocalHost = ["127.0.0.1", "localhost", ""].includes(window.location.hostname);
 const BACKEND_BASE = (
     window.BUDGETBEE_API_BASE ||
