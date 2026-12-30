@@ -54,8 +54,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Mount the avatars uploads directory to serve them directly
-AVATAR_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "assets", "avatars"))
+# Mount the avatars uploads directory (use /tmp on Vercel read-only filesystem)
+if os.getenv("VERCEL"):
+    AVATAR_DIR = "/tmp/budgetbee_avatars"
+else:
+    AVATAR_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "assets", "avatars"))
 os.makedirs(AVATAR_DIR, exist_ok=True)
 app.mount("/assets/avatars", StaticFiles(directory=AVATAR_DIR), name="avatars")
 
